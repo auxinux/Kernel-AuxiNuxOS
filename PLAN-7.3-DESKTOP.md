@@ -7,7 +7,7 @@
 
 | Canal | Série | Noyau |
 |---|---|---|
-| Prod | **7.3.x** | **7.3.1** (`7.3.1-auxinuxos-amd64`) |
+| Prod | **7.3.x** | **7.3.3** (`7.3.3-auxinuxos-amd64`) |
 | Dev | **7.4.x** | aucun build |
 
 La série 7.2 n'est plus suivie. Les sections 0 à 10.6 sont l'historique du plan
@@ -524,6 +524,25 @@ sur `virtua-repo`. La suite prod n'a pas changé : elle était déjà conforme.
 La 7.3.1 étant passée en prod, la 7.3.1-dev et son meta sont retirés à leur tour :
 `kernel-dev` reste signée mais vide, sauvegarde dans
 `~/kernel-backup-auxinuxos-dev-7.3.1-*` sur `virtua-repo`.
+
+### 10.8 Prod 7.3.3 — 10 novembre 2026
+
+Premier build mené par le skill `/build-kernel-auxinuxos`, sur `homedev` au
+commit `29a3b32`. Build à blanc d'abord : toutes les options présentes, seul
+l'avertissement bénin `SYSTEM_REVOCATION_KEYS`. Compilé de 12 h 43 à 14 h 05
+(~1 h 22), journal `~/build-logs/build-amd64-7.3.3.log`, sortie isolée dans
+`~/kbuild-7.3.3/out`. Image 111 Mo, 4 042 modules xz. Publié depuis un staging
+neuf `~/incoming/staging-amd64-7.3.3-20261110190722` : la 7.3.1 reste en repli,
+la 7.2.13 est purgée (HTTP 404). Meta amd64 en 7.3.3 avec `Depends` correct,
+HTTP 200, sha256 servi identique au construit, `InRelease` des deux suites signé
+valide, index arm64 et `kernel-dev` inchangés. Aucune 7.3.3-dev à retirer.
+**Ce binaire n'a pas encore démarré sur du matériel réel.**
+
+```
+KERNEL/      amd64  kernel-auxinuxos 7.3.3-auxinuxos-amd64.1  (+ 7.3.1 de repli)
+             arm64  kernel-auxinuxos 7.2.12-auxinuxos-arm64.1
+KERNEL-DEV/  vide, en attente de la 7.4
+```
 
 ---
 

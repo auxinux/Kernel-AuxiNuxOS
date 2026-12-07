@@ -7,7 +7,7 @@
 
 | Canal | Série | Noyau |
 |---|---|---|
-| Prod | **7.3.x** | **7.3.3** (`7.3.3-auxinuxos-amd64`) |
+| Prod | **7.3.x** | **7.3.8** (`7.3.8-auxinuxos-amd64`) |
 | Dev | **7.4.x** | aucun build |
 
 La série 7.2 n'est plus suivie. Les sections 0 à 10.6 sont l'historique du plan
@@ -540,6 +540,36 @@ valide, index arm64 et `kernel-dev` inchangés. Aucune 7.3.3-dev à retirer.
 
 ```
 KERNEL/      amd64  kernel-auxinuxos 7.3.3-auxinuxos-amd64.1  (+ 7.3.1 de repli)
+             arm64  kernel-auxinuxos 7.2.12-auxinuxos-arm64.1
+KERNEL-DEV/  vide, en attente de la 7.4
+```
+
+### 10.9 Prod 7.3.8 — 7 décembre 2026
+
+Build sur `homedev` au commit `29a3b32` (code de build identique à la 7.3.3).
+Avant de lancer quoi que ce soit, il a fallu débloquer la machine : un worker
+vitest d'un autre projet tournait depuis 23 jours avec 7,3 Go de RAM sur 7,8 Go.
+Le swap qui en résultait bloquait le `sudo chown -R` de l'étape `[3/9]`, et un
+premier build à blanc a été coupé au bout de 28 min. Ce worker a été arrêté avec
+l'accord de l'utilisateur. Le build VirtuaOS 7.3.8 tournait en même temps : le
+build AuxiNuxOS a attendu sa fin grâce à un script détaché
+(`~/build-logs/lancer-auxinuxos-7.3.8.sh`). Ce script fait le build à blanc et ne
+lance la compilation que si la config est conforme. Build à blanc : toutes les
+options présentes, seul l'avertissement bénin `SYSTEM_REVOCATION_KEYS`. Compilé
+de 23 h 07 à 0 h 42 (~1 h 35), journal `~/build-logs/build-amd64-7.3.8.log`,
+sortie isolée dans `~/kbuild-auxinuxos-7.3.8/out`. Le nom `~/kbuild-7.3.8` était
+déjà pris par VirtuaOS. Image 111 Mo, 4 042 modules xz. Publié depuis un staging
+neuf `~/incoming/staging-amd64-7.3.8-20261207054354` : la 7.3.3 reste en repli,
+la 7.3.1 est purgée (HTTP 404). Meta amd64 en 7.3.8 avec `Depends` correct,
+HTTP 200, sha256 servi identique au construit, `InRelease` des deux suites signé
+valide, index arm64 et `kernel-dev` inchangés. Aucune 7.3.8-dev à retirer.
+**Ce binaire n'a pas encore démarré sur du matériel réel.**
+
+```
+linux-image-7.3.8-auxinuxos-amd64.deb    0df19822b0aff14d6e51642cdbdcf50a2697298313434c6a550ea2d3b5ca152b
+linux-headers-7.3.8-auxinuxos-amd64.deb  7a294669a1139a279b9caa092f16ed867c7d0a4c51dedf27de7a0519bfd1f9c4
+
+KERNEL/      amd64  kernel-auxinuxos 7.3.8-auxinuxos-amd64.1  (+ 7.3.3 de repli)
              arm64  kernel-auxinuxos 7.2.12-auxinuxos-arm64.1
 KERNEL-DEV/  vide, en attente de la 7.4
 ```

@@ -17,7 +17,7 @@ sudo GPG_KEY=repo@auxinux.ca ./build-depot-AuxiNuxOS.sh ./output
 | | |
 |---|---|
 | Série noyau | **7.3.x** en prod (`--branch=7.3` par défaut) |
-| Noyau disponible | **7.3.3** (`7.3.3-auxinuxos-amd64`) |
+| Noyau disponible | **7.3.8** (`7.3.8-auxinuxos-amd64`) |
 | Canal dev | série **7.4.x**, aucun build pour l'instant |
 | Architectures | **amd64** et **arm64** |
 | Release produite | `X.Y.Z-auxinuxos-amd64`, `X.Y.Z-auxinuxos-arm64` |

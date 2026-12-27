@@ -7,8 +7,8 @@
 
 | Canal | Série | Noyau |
 |---|---|---|
-| Prod | **7.3.x** | **7.3.8** (`7.3.8-auxinuxos-amd64`) |
-| Dev | **7.4.x** | aucun build |
+| Prod | **7.3.x** | **7.3.11** (`7.3.11-auxinuxos-amd64`) |
+| Dev | **7.4.x** | **7.4** (`7.4.0-dev-auxinuxos-amd64`) |
 
 La série 7.2 n'est plus suivie. Les sections 0 à 10.6 sont l'historique du plan
 commencé le 12 septembre 2026 sur la 7.2.5 : elles gardent les versions de
@@ -574,6 +574,53 @@ KERNEL/      amd64  kernel-auxinuxos 7.3.8-auxinuxos-amd64.1  (+ 7.3.3 de repli)
 KERNEL-DEV/  vide, en attente de la 7.4
 ```
 
+### 10.10 Prod 7.3.11 et premier DEV 7.4 — 27 décembre 2026
+
+Les deux builds ont été faits sur `homedev` au commit `593b043`, l'un après
+l'autre (7,8 Go de RAM). Un script détaché les enchaînait :
+`~/build-logs/lancer-auxinuxos-7.3.11-7.4dev.sh`. Avant de commencer, j'ai fait
+du ménage : l'arbre `linux-7.3.8` (34 Go), son tarball, les `.deb`
+intermédiaires 7.3.8 et les restes 7.3.1 de `output/` ont été supprimés. Les
+répertoires VirtuaOS n'ont pas été touchés. Les deux builds à blanc ont trouvé
+toutes les options, avec seulement l'avertissement bénin
+`SYSTEM_REVOCATION_KEYS`. La signature kernel.org a été vérifiée dans les deux
+cas.
+
+* **Prod 7.3.11.** kernel.org la classe « stable » et non « longterm ».
+  Compilée de 14 h 55 à 16 h 45 (~1 h 50), journal
+  `~/build-logs/build-amd64-7.3.11.log`, sortie
+  `~/kbuild-auxinuxos-7.3.11/out`. Image 110 Mo. Publiée depuis le staging
+  neuf `~/incoming/staging-amd64-7.3.11-20261227214738`. La 7.3.8 reste en
+  repli et la 7.3.3 est purgée (HTTP 404). Le meta amd64 est en 7.3.11 avec
+  `Depends` correct, les `.deb` répondent en HTTP 200 et le sha256 servi est
+  identique au construit. Index arm64 et `kernel-dev` inchangés.
+* **DEV 7.4.** La 7.4 est sortie mais il n'y a pas encore de 7.4.1. Comme
+  `releases.json` la classe toujours `mainline`, elle a été buildée avec
+  `KERNEL_VERSION=7.4 track=dev` plutôt qu'avec `--channel=mainline`, qui
+  aurait désactivé la vérification de la source. Le tarball officiel signé a
+  été utilisé. Compilée de 16 h 45 à 18 h 31 (~1 h 45), sortie
+  `~/kbuild-auxinuxos-7.4-dev/out`. Pour Linux, le noyau s'appelle
+  **`7.4.0-dev-auxinuxos-amd64`** (`.0` ajouté par Linux, et le nom des
+  paquets suit). La version dpkg reste `7.4-dev-auxinuxos-amd64.1`, qui sera
+  bien classée avant une future 7.4.1-dev. Publiée dans `kernel-dev` depuis le
+  staging `~/incoming/staging-dev-amd64-7.4-20261227233323`. Meta
+  `kernel-auxinuxos-dev` en 7.4 avec `Depends` correct, HTTP 200, sha256 servi
+  identique au construit, suite prod inchangée.
+
+`InRelease` est signé et valide pour les deux suites. **Aucun de ces deux
+binaires n'a encore démarré sur du matériel réel.**
+
+```
+linux-image-7.3.11-auxinuxos-amd64.deb       d11da9bd084f7f9156e1bc6d94d139a399ba344f4b4f8ff9da03ee5f4133a9e1
+linux-headers-7.3.11-auxinuxos-amd64.deb     347474056b599877e750f8a62749c7f801dfdd8fce6c8c2bfe15b036b4032fa9
+linux-image-7.4.0-dev-auxinuxos-amd64.deb    97686ac60637fd09477e9e603c8e798d6339cb81260308321a3588d72ca04a4e
+linux-headers-7.4.0-dev-auxinuxos-amd64.deb  8564864f5a2e2bdc794f33ded35ea124cc7ba5b7ce825a403ba3fc12cfc25a63
+
+KERNEL/      amd64  kernel-auxinuxos 7.3.11-auxinuxos-amd64.1  (+ 7.3.8 de repli)
+             arm64  kernel-auxinuxos 7.2.12-auxinuxos-arm64.1
+KERNEL-DEV/  amd64  kernel-auxinuxos-dev 7.4-dev-auxinuxos-amd64.1
+```
+
 ---
 
 ## 11. Validation avant publication
@@ -595,7 +642,7 @@ La demande porte sur un poste de travail : la validation doit être celle d'un p
 ## 12. Hors périmètre
 
 * **Aucun rétro-portage vers 7.1** : la série est EOL depuis le 2 septembre 2026.
-* **7.4** : série du canal dev, **aucun build pour l'instant**. La prod suit la 7.3.x depuis le 4 novembre 2026 (voir 10.7).
+* **7.4** : série du canal dev, premier build (7.4) publié le 27 décembre 2026 (voir 10.10). La prod suit la 7.3.x depuis le 4 novembre 2026 (voir 10.7).
 * **ARM64** : mis de côté pour le moment.
 * Les profils `virtua` et `desktop` de ce moteur ne sont **pas** l'objet de ce plan. Ils bénéficient du garde-fou et de la correction de `CGROUP_NS`, rien de plus.
 * OpenZFS reste non publié pour AuxiNuxOS (`no-zfs` imposé par le wrapper). Les gardes DKMS restent en place — elles servent NVIDIA.

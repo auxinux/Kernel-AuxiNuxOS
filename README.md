@@ -17,8 +17,8 @@ sudo GPG_KEY=repo@auxinux.ca ./build-depot-AuxiNuxOS.sh ./output
 | | |
 |---|---|
 | Série noyau | **7.3.x** en prod (`--branch=7.3` par défaut) |
-| Noyau disponible | **7.3.8** (`7.3.8-auxinuxos-amd64`) |
-| Canal dev | série **7.4.x**, aucun build pour l'instant |
+| Noyau disponible | **7.3.11** (`7.3.11-auxinuxos-amd64`) |
+| Canal dev | série **7.4.x** : **7.4** (`7.4.0-dev-auxinuxos-amd64`) |
 | Architectures | **amd64** et **arm64** |
 | Release produite | `X.Y.Z-auxinuxos-amd64`, `X.Y.Z-auxinuxos-arm64` |
 | Paquet meta | `kernel-auxinuxos` |
@@ -150,7 +150,7 @@ Deux canaux de publication coexistent, physiquement séparés côté dépôt :
 ```bash
 ./build-AuxiNuxOS-kernel.sh                          # prod
 ./build-AuxiNuxOS-kernel.sh track=dev                # dev, dernière 7.4.x
-./build-AuxiNuxOS-kernel.sh track=dev --channel=mainline   # 7.4-rcN, tant que la 7.4 n'est pas stable
+./build-AuxiNuxOS-kernel.sh KERNEL_VERSION=7.4 track=dev     # 7.4 sortie, en attendant une 7.4.1
 sudo RELEASE_TRACK=dev GPG_KEY=repo@auxinux.ca ./build-depot-AuxiNuxOS.sh /tmp/dev
 ```
 
